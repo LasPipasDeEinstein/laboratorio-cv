@@ -1,42 +1,118 @@
 <!DOCTYPE html>
 <html lang="es">
-	<head>
-		<link rel="stylesheet" href="style.css">	<!-- esto "linkea" el estilo con la hoja correspondiente-->
-		<script src="script.js" defer></script>		<!-- para tener los SCRIPTS en otro archivo, como con el CSS-->
-		<h1>
-			Hola, esto es un título
-		</h1>
-		<h3>
-			Esto es otro título
-		</h3>
-	</head>
-	<body>
-		<p>
-		Y esto es un párrafo dentro el cuerpo.
-		</p>
-		<div>
-			<mi-saludo></mi-saludo>					<!-- esto es la llamada a un componente-->
-		</div>
-	</body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae | Jesús Arellano Madrid</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header__content">
+            <div>
+                <p class="header__eyebrow">Curriculum Vitae</p>
+                <h1>Jesús Arellano Madrid</h1>
+                <h2>Ingeniería Civil en Informática y Telecomunicaciones</h2>
+                <p class="header__subtitle">Universidad Finis Terrae · Recoleta, Santiago de Chile</p>
+            </div>
+
+            <nav class="nav">
+                <a href="#contacto">Contacto</a>
+                <a href="#perfil">Perfil</a>
+                <a href="#estudios">Estudios</a>
+                <a href="#habilidades">Habilidades</a>
+                <a href="#referencias">Referencias</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="contacto" class="card profile-card">
+            <div class="profile-card__image">
+                <img src="img/perfil.jpg" alt="Foto de perfil de Jesús Arellano Madrid">
+            </div>
+
+            <div class="profile-card__info">
+                <h3>Información de contacto</h3>
+                <ul class="contact-list">
+                    <li><strong>Correo:</strong> <a href="mailto:jarellanomadrid@uft.edu">jarellanomadrid@uft.edu</a></li>
+                    <li><strong>Teléfono:</strong> <a href="tel:+56933787404">+56 9 3378 7404</a></li>
+                    <li><strong>Ubicación:</strong> Santiago de Chile</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="perfil" class="card">
+            <h3>Perfil profesional</h3>
+            <p>
+                Estudiante de Ingeniería Civil en Informática y Telecomunicaciones con sólida formación en desarrollo de software,
+                análisis de datos y optimización de procesos. Cuento con experiencia en Python, SQL, R, MATLAB y modelamiento en CPLEX,
+                además de Excel avanzado, control de versiones en Git y gestión de proyectos bajo estándares técnicos y de eficiencia.
+                Me distingo por mi pensamiento analítico, capacidad para resolver problemas complejos y liderazgo en equipos de trabajo.
+                Busco aportar valor en proyectos innovadores mediante soluciones tecnológicas basadas en datos.
+            </p>
+        </section>
+
+        <section id="estudios" class="card">
+            <h3>Estudios</h3>
+            <div class="timeline-item">
+                <h4>Ingeniería Civil en Informática y Telecomunicaciones</h4>
+                <p><strong>Institución:</strong> Universidad Finis Terrae</p>
+                <p><strong>Estado:</strong> Estudiante de 5to año, en curso desde 2022</p>
+            </div>
+        </section>
+
+        <section id="habilidades" class="card">
+            <h3>Habilidades</h3>
+
+            <div class="skills-grid">
+                <div>
+                    <h4>Técnicas</h4>
+                    <ul class="list">
+                        <li>Python</li>
+                        <li>SQL</li>
+                        <li>R</li>
+                        <li>MATLAB</li>
+                        <li>CPLEX</li>
+                        <li>Excel avanzado</li>
+                        <li>Git y GitHub</li>
+                        <li>Gestión de proyectos</li>
+                        <li>Análisis de datos</li>
+                        <li>Optimización de procesos</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Blandas</h4>
+                    <ul class="list">
+                        <li>Pensamiento analítico</li>
+                        <li>Resolución de problemas complejos</li>
+                        <li>Liderazgo</li>
+                        <li>Trabajo en equipo</li>
+                        <li>Orientación a la eficiencia</li>
+                        <li>Capacidad de aprendizaje</li>
+                        <li>Organización</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="referencias" class="card">
+            <h3>Referencias</h3>
+        
+            <p><strong>Camila Muñoz Santander</strong> – Profesora</p>
+            <p><strong>Darío Rojas Díaz</strong> – Profesor</p>
+            <p>Contacto disponible a solicitud.</p>
+        </section>
+
+        <section class="card component-card">
+            <mi-saludo></mi-saludo>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 · Jesús Arellano Madrid</p>
+    </footer>
+</body>
 </html>
-
-<script>
-	// Crear la lógica (Javascript)
-	class MiComponente extends HTMLElement {
-		connectedCallback() {
-			this.innerHTML = `<p>Hola, esto es un componente!</p>`;
-		}
-	}
-
-	// Registrar la lógica (debe tener "-" en vez de espacios)
-	customElements.define('mi-saludo', MiComponente);
-
-	// Usar funciones
-	function mensaje() {
-		alert("Hola, soy el JavaScript interno!");
-	}
-
-	// Escribir en consola
-	console.log("Muchas cosas!");
-
-</script>
